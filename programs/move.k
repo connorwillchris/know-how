@@ -1,0 +1,5 @@
+ 1 INC 2
+ 2 DEC 1
+ 3 ISZ 1
+ 4 STP
+ 5 JMP 1

@@ -1,21 +1,23 @@
 #include <stdio.h>
-#include <stdint.h>
 
 #include "knowhow.h"
 
 int main() {
-    printf("State opened!\n");
-    KH_State *state = kh_open(32);
+    // the amount of regsiters in our VM
+    const int RegisterCount = 32;
 
-    int reg = 1;
+    KH_State *state = kh_open(RegisterCount);
+    printf("State opened!\n");
+
+    int index = 1;
     int value = 5;
-    if (kh_setreg(state, reg, value) != 0) {
-        printf("Register: %d was not a valid register!\n", reg);
+    if (kh_setreg(state, index, value) != 0) {
+        printf("Register: %d was not a valid register!\n", index);
     }
 
     kh_dofile(state, "programs/test.k");
-
     printf("Done executing!\n");
+    
     kh_close(state);
     printf("State closed!\n");
 
